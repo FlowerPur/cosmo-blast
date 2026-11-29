@@ -7,28 +7,27 @@ namespace CosmoBlast.Weapons
 {
     public sealed class WeaponFactory
     {
-        private readonly ObjectPool<GameObject> _defaultBulletPool;
+        private readonly ObjectPool<GameObject> _defaultProjectilePool;
 
-        public WeaponFactory(ObjectPool<GameObject> defaultBulletPool)
+        public WeaponFactory(ObjectPool<GameObject> defaultProjectilePool)
         {
-            _defaultBulletPool = defaultBulletPool != null
-                ? defaultBulletPool
-                : throw new ArgumentNullException(nameof(defaultBulletPool));
+            _defaultProjectilePool = defaultProjectilePool
+                ?? throw new ArgumentNullException(nameof(defaultProjectilePool));
         }
 
-        public PistolWeapon CreateDefaultWeapon(Transform firePoint, string layerName = Layers.PlayerProjectile) => new PistolWeapon(firePoint, _defaultBulletPool, layerName);
+        public PistolWeapon CreateDefaultWeapon(Transform firePoint, int layer = Layers.PlayerProjectile) => new(firePoint, _defaultProjectilePool, layer);
 
-        public PistolWeapon CreatePistolWeapon(Transform firePoint, string layerName = Layers.PlayerProjectile) => new PistolWeapon(firePoint, _defaultBulletPool, layerName);
+        public PistolWeapon CreatePistolWeapon(Transform firePoint, int layer = Layers.PlayerProjectile) => new(firePoint, _defaultProjectilePool, layer);
 
-        public AssaultRifleWeapon CreateAssaultRifleWeapon(Transform firePoint) => new AssaultRifleWeapon(firePoint, null);
+        public AssaultRifleWeapon CreateAssaultRifleWeapon(Transform firePoint) => new(firePoint, null);
 
-        public Weapon CreateRandomWeapon(Transform firePoint, string layerName = Layers.PlayerProjectile)
+        public Weapon CreateRandomWeapon(Transform firePoint, int layer = Layers.PlayerProjectile)
         {
             int index = Random.Range(0, 2);
 
             return index switch
             {
-                0 => CreatePistolWeapon(firePoint, layerName),
+                0 => CreatePistolWeapon(firePoint, layer),
                 1 => CreateAssaultRifleWeapon(firePoint),
                 _ => throw new ArgumentOutOfRangeException(nameof(index))
             };

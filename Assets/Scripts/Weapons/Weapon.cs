@@ -8,9 +8,9 @@ namespace CosmoBlast.Weapons
 
         private bool _isAttacking;
 
-        public void StartAttack() => _isAttacking = true;
+        public void Start() => _isAttacking = true;
 
-        public void StopAttack() => _isAttacking = false;
+        public void Stop() => _isAttacking = false;
 
         public virtual void Update()
         {

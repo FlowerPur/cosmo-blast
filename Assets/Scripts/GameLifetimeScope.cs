@@ -35,7 +35,7 @@ namespace CosmoBlast
         private GameObject CreateProjectile()
         {
             GameObject projectile = Instantiate(_defaultBulletPrefab);
-            projectile.GetComponent<ProjectileDamage>().Initialize(_pool);
+            projectile.GetComponent<ProjectileLifetime>().Initialize(_pool);
             return projectile;
         }
     }

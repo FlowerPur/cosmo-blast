@@ -26,7 +26,7 @@ namespace CosmoBlast.Enemy
             };
         }
 
-        private void Start() => _weapon.StartAttack();
+        private void Start() => _weapon.Start();
 
         private void Update() => _weapon.Update();
     }

@@ -28,14 +28,14 @@ namespace CosmoBlast.Player
 
             if (_currentWeapon != null)
             {
-                _currentWeapon.StopAttack();
+                _currentWeapon.Stop();
                 _currentWeapon.Depleted -= OnWeaponDepleted;
             }
 
             _currentWeapon = weapon;
 
             _currentWeapon.Depleted += OnWeaponDepleted;
-            _currentWeapon.StartAttack();
+            _currentWeapon.Start();
         }
 
         private void OnWeaponDepleted() => SetWeapon(_defaultWeapon);
